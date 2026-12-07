@@ -44,7 +44,7 @@ RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -a \
 # ships both (ca-certificates-bundle, /tmp mode 1777), so this stage has no RUN:
 # it only copies, and building it for another architecture never executes
 # target-architecture code (no emulation).
-FROM alpine:3.24
+FROM alpine:3.25
 WORKDIR /
 COPY --from=builder /workspace/ksync .
 USER 65532:65532
